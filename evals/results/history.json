@@ -1,0 +1,78 @@
+[
+  {
+    "version": "v1",
+    "change": "First working version",
+    "metrics": {
+      "false_ready_rate_pct": 0.0,
+      "recall_pct": 84.2,
+      "precision_pct": 72.7,
+      "status_accuracy_pct": 93.8,
+      "extraction_accuracy_pct": 98.2,
+      "email_quality_pct": 70.0
+    },
+    "counts": {
+      "true_flags": 16,
+      "false_alarms": 6,
+      "missed": 3,
+      "false_ready": 0,
+      "emails": 10
+    }
+  },
+  {
+    "version": "v2",
+    "change": "Read US and long-form dates",
+    "metrics": {
+      "false_ready_rate_pct": 0.0,
+      "recall_pct": 100.0,
+      "precision_pct": 90.5,
+      "status_accuracy_pct": 93.8,
+      "extraction_accuracy_pct": 100.0,
+      "email_quality_pct": 50.0
+    },
+    "counts": {
+      "true_flags": 19,
+      "false_alarms": 2,
+      "missed": 0,
+      "false_ready": 0,
+      "emails": 12
+    }
+  },
+  {
+    "version": "v3",
+    "change": "Compare legal names ignoring case and punctuation",
+    "metrics": {
+      "false_ready_rate_pct": 0.0,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "status_accuracy_pct": 100.0,
+      "extraction_accuracy_pct": 100.0,
+      "email_quality_pct": 45.5
+    },
+    "counts": {
+      "true_flags": 19,
+      "false_alarms": 0,
+      "missed": 0,
+      "false_ready": 0,
+      "emails": 11
+    }
+  },
+  {
+    "version": "v4",
+    "change": "Rewrite email lines to use full document names and structured values",
+    "metrics": {
+      "false_ready_rate_pct": 0.0,
+      "recall_pct": 100.0,
+      "precision_pct": 100.0,
+      "status_accuracy_pct": 100.0,
+      "extraction_accuracy_pct": 100.0,
+      "email_quality_pct": 100.0
+    },
+    "counts": {
+      "true_flags": 19,
+      "false_alarms": 0,
+      "missed": 0,
+      "false_ready": 0,
+      "emails": 11
+    }
+  }
+]
