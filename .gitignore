@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+evals/results/compare-*.json
+# Generated on first run by scripts/generate_data.py
+data/
+evals/answer_key.json
+# Individual eval runs; the version history is kept in history.json
+evals/results/*.json
+!evals/results/history.json

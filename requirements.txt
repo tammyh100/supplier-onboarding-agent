@@ -1,0 +1,4 @@
+pydantic>=2.6
+streamlit>=1.40
+anthropic>=0.40   # only needed for AI extraction
+pytest>=8
