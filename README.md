@@ -5,6 +5,10 @@ flags what is missing, expired or inconsistent, and drafts follow-up emails
 for a human reviewer to approve. **The agent never approves a supplier or
 sends an email. A person makes every decision.**
 
+<img width="1047" alt="Reviewer page: Sunrise Foods escalated for a bank account mismatch" src="https://github.com/user-attachments/assets/d552e811-65f1-4bf2-b56b-2ee5b85dae86" />
+
+*The reviewer page: a bank account mismatch is escalated with its source line cited, and no email is drafted.*
+
 > **Demo only.** The workflow is modeled on the stages in
 > [Walmart's published supplier onboarding milestones](https://supplierone.helpdocs.io/article/mxsbeoqiyk-walmart-u-s-supplier-journey).
 > The retailer ("Northpoint Retail"), suppliers, people, numbers and documents
