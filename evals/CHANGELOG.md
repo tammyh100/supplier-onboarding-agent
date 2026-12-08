@@ -64,5 +64,7 @@ instead of reworded text. Email quality went to 100%.
   code, scored once.
 - The email checklist is automatic and checks facts and format, not tone. A human
   read of the drafts is still worth doing.
-- The AI extractor (`--extractor ai`) has not been scored yet. See
-  `scripts/compare_models.py`.
+- The AI extractors were scored on 2026-12-07 (`scripts/compare_models.py`):
+  Claude Haiku 5.5 and Sonnet 5.5 also scored 100% on every metric, so this
+  set is too clean to tell the options apart. See the README's Model choice
+  section and `evals/results/model_comparison.md`.

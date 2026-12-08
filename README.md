@@ -27,8 +27,8 @@ ready. A bad supplier getting through costs far more than an extra email, so
 this must stay at 0%. It held at 0% even in v1, because unreadable values were
 sent to a human instead of being guessed.
 
-*Caveat:* the rules were tuned on these same 16 suppliers. A held-out set is
-the next step.
+*Caveat:* the rules were tuned on these same 16 suppliers. A held-out set of
+messier documents is the next step (see [Model choice](#7-model-choice)).
 
 ---
 
@@ -124,10 +124,33 @@ See the results table above and [`evals/CHANGELOG.md`](evals/CHANGELOG.md):
 error analysis on v1 found three failure types, fixed in order of frequency.
 
 ### 7. Model choice
-**Not run yet.** [`scripts/compare_models.py`](scripts/compare_models.py)
-scores a small and a large Claude model on the same evals, with cost and time
-per supplier (it needs an API key). Hypothesis: a small model is good enough
-for extraction, and a larger model only earns its cost where judgment matters.
+Same 16 suppliers and answer key, run on 2026-12-07 with
+[`scripts/compare_models.py`](scripts/compare_models.py)
+([results](evals/results/model_comparison.md)):
+
+| Extractor | False-ready | Problems caught | Flag precision | Extraction | Cost per supplier | Time per supplier |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rules (no AI) | 0% | 100% | 100% | 100% | free | under 0.1s |
+| Claude Haiku 5.5 | 0% | 100% | 100% | 100% | $0.0009 | 5.0s |
+| Claude Sonnet 5.5 | 0% | 100% | 100% | 100% | $0.0163 | 6.1s |
+
+**Finding: the test set is too clean to separate the models.** All three
+scored 100%, so quality didn't decide anything; cost and speed did. Sonnet
+cost about 18 times more than Haiku per supplier (roughly $163 vs $9 per
+10,000 suppliers) for no gain in accuracy here.
+
+**Recommendation:** on documents like these, use Haiku, and keep the free
+rules as a fallback when no API key is set. Sonnet has to earn its cost on
+harder documents before it's worth using.
+
+**Next step:** a held-out set of messy documents (unusual layouts, scanned
+text, information in unexpected places), where rules should start failing.
+That's the test that would show whether either model is worth paying for,
+and where a larger model might pull ahead.
+
+Costs use Anthropic's list prices as of 2026-12-07 (in
+[`config.py`](src/onboarding_agent/config.py)). Times include about four
+API calls per supplier, one per document.
 
 ### 8. Guardrails
 Enforced in code, each with a test (`tests/test_agent.py`):
@@ -163,6 +186,8 @@ portal and ERP integration, access controls, and audit logging.
 - Documents are simulated as extracted text, not real PDFs or scans.
 - The rules extractor fits these documents' layouts; real documents vary more.
 - 16 suppliers is a small eval set, and it was used for tuning.
+- The set is clean enough that rules, Haiku and Sonnet all score 100%, so it
+  can't yet show where AI extraction pays off.
 
 ---
 

@@ -49,7 +49,12 @@ def main() -> None:
     ]
     for r in runs:
         m = r["metrics"]
-        cost = f"${r['cost_per_supplier_usd']:.4f}" if r["cost_per_supplier_usd"] is not None else "set prices in config"
+        if r["extractor"] == "rules":
+            cost = "free"
+        elif r["cost_per_supplier_usd"] is not None:
+            cost = f"${r['cost_per_supplier_usd']:.4f}"
+        else:
+            cost = "set prices in config"
         lines.append(
             f"| {r['extractor']} | {m['false_ready_rate_pct']}% | {m['recall_pct']}% | {m['precision_pct']}% "
             f"| {m['extraction_accuracy_pct']}% | {cost} | {r['seconds_per_supplier']}s |"
