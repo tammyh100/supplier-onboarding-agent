@@ -1,15 +1,15 @@
 # Supplier Onboarding Agent
 
-An AI agent that reviews a new supplier's onboarding profile and documents,
-flags what is missing, expired or inconsistent, and drafts follow-up emails
-for a human reviewer to approve. **The agent never approves a supplier or
+A working prototype of an AI agent that reviews a new supplier's onboarding
+profile and documents, flags what is missing, expired or inconsistent, and
+drafts follow-up emails for a human reviewer to approve. **The agent never approves a supplier or
 sends an email. A person makes every decision.**
 
 <img width="1047" alt="Reviewer page: Sunrise Foods escalated for a bank account mismatch" src="https://github.com/user-attachments/assets/d552e811-65f1-4bf2-b56b-2ee5b85dae86" />
 
 *The reviewer page: a bank account mismatch is escalated with its source line cited, and no email is drafted.*
 
-> **Demo only.** The workflow is modeled on the stages in
+> **Fictional data.** The workflow is modeled on the stages in
 > [Walmart's published supplier onboarding milestones](https://supplierone.helpdocs.io/article/mxsbeoqiyk-walmart-u-s-supplier-journey).
 > The retailer ("Northpoint Retail"), suppliers, people, numbers and documents
 > are all fictional. Not affiliated with Walmart; requirements are illustrative.
@@ -80,7 +80,7 @@ baseline before the agent is used, then track:
 
 ### 4. Solution
 Walmart's process has three milestones: registration, profile and agreements,
-and launch prep. This demo automates the middle one, where the supplier fills
+and launch prep. This prototype automates the middle one, where the supplier fills
 in profile sections and uploads documents.
 
 The agent loop: **extract fields → run checks → draft emails → reviewer decides**.
@@ -217,7 +217,7 @@ with `python scripts/generate_data.py`.
 ```
 app.py                         reviewer web page (Streamlit)
 src/onboarding_agent/
-  config.py                    all demo thresholds in one place
+  config.py                    all thresholds in one place
   agent.py                     the agent loop
   extract_rules.py             free extraction, with evidence and confidence
   extract_llm.py               AI extraction with schema and evidence checks
