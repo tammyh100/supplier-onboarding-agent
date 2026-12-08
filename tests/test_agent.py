@@ -139,6 +139,23 @@ def test_invalid_ai_output_retried_once_then_sent_to_reviewer():
     assert llm.extract_document("bank_letter", BANK).fields["routing_number"].confidence > 0.9
 
 
+def test_reply_without_tool_call_is_retried():
+    from types import SimpleNamespace as NS
+
+    class NoToolThenGood(FakeClient):
+        def create(self, **kw):
+            if not self.outputs or self.outputs[0] != "TEXT":
+                return super().create(**kw)
+            self.outputs.pop(0)
+            return NS(content=[NS(type="text", text="Here are the fields...")],
+                      usage=NS(input_tokens=100, output_tokens=50))
+
+    llm = make_llm([])
+    llm.client = NoToolThenGood(["TEXT", GOOD])
+    doc = llm.extract_document("bank_letter", BANK)
+    assert llm.usage["calls"] == 2 and doc.fields["routing_number"].confidence > 0.9
+
+
 def test_made_up_value_is_caught_by_evidence_check():
     out = {"fields": {**GOOD["fields"],
                       "account_holder": {"value": "Totally Different Corp", "confidence": 0.99, "line_number": 2}}}

@@ -94,7 +94,10 @@ def run(name: str, extractor_mode: str, model: str | None) -> dict:
     ex_ok = ex_total = 0
     emails_total = emails_pass = 0
 
-    for sid, want in KEY["suppliers"].items():
+    total = len(KEY["suppliers"])
+    for i, (sid, want) in enumerate(KEY["suppliers"].items(), 1):
+        if extractor:  # AI runs take a while; show progress
+            print(f"  [{extractor.model}] {i}/{total} {sid}", file=sys.stderr, flush=True)
         r = review_supplier(sid, extractor)
         got_keys = {f.key for f in r.findings}
         want_keys = set(want["expected_findings"])
