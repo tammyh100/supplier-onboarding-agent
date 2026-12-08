@@ -38,9 +38,11 @@ SMALL_MODEL = os.environ.get("SMALL_MODEL", "claude-haiku-5-5")
 LARGE_MODEL = os.environ.get("LARGE_MODEL", "claude-sonnet-5-5")
 
 # Price per million tokens (USD), for the model comparison's cost column.
-# Left empty on purpose: fill these in from Anthropic's current pricing page
-# before running scripts/compare_models.py.
+# Standard API list prices as of 2026-12-07, from
+# https://platform.claude.com/docs/en/about-claude/pricing
+# (Haiku 5.5 price is for prompts up to 100,000 tokens; ours are far smaller.)
+# Check that page again before quoting costs; prices change.
 MODEL_PRICES_PER_MTOK = {
-    # "claude-haiku-5-5": {"input": 0.0, "output": 0.0},
-    # "claude-sonnet-5-5": {"input": 0.0, "output": 0.0},
+    "claude-haiku-5-5": {"input": 0.10, "output": 0.50},
+    "claude-sonnet-5-5": {"input": 2.00, "output": 10.00},
 }
