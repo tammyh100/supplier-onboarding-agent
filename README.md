@@ -34,12 +34,25 @@ the next step.
 
 ## Case study
 
-<!-- Sections marked TODO are for you to write from your own experience. -->
-
 ### 1. Problem
-TODO: What onboarding reviewers do today, where errors slip through (expired
-insurance, mismatched bank details, missing tax forms), and what a bad
-supplier costs.
+At Fair Trade USA, I worked on partner onboarding and transaction reporting
+onboarding. The same two problems kept slowing things down:
+
+- **Missing documents and expired certificates stalled onboarding.** Staff on
+  the producer team had to send extra emails and keep following up with
+  producers to get the information they needed before they could enter it into
+  our system.
+- **Documents sent by email often didn't match what we asked for.** During
+  audits, what arrived frequently wasn't the document we needed, which meant
+  another round of follow-up.
+
+The cost went beyond staff time. While follow-ups dragged on, producers missed
+their certification deadlines and risked being decertified.
+
+Retail supplier onboarding has the same pattern with different paperwork: tax
+forms, insurance certificates and bank letters. This agent checks documents
+the moment they arrive, flags what's missing, expired or mismatched, and gives
+the reviewer a ready-to-send follow-up instead of a blank email.
 
 ### 2. User
 The onboarding reviewer on a retailer's vendor compliance team. To trust the
@@ -48,7 +61,18 @@ rereading every document. So every finding cites the exact document line it
 came from.
 
 ### 3. Baseline
-TODO: Estimated minutes per supplier and error rate today, with assumptions.
+Today, a reviewer opens each emailed document, checks it against the
+requirements by hand, writes follow-up emails from scratch, and tracks replies
+in their inbox. Every missing, expired or mismatched document adds another
+round of emails before onboarding can continue.
+
+I don't have measured times for this process, so a pilot would record a
+baseline before the agent is used, then track:
+
+- Reviewer time per supplier
+- Rounds of follow-up per supplier
+- Days from first submission to complete
+- Certificates caught before they expire, versus after
 
 ### 4. Solution
 Walmart's process has three milestones: registration, profile and agreements,
@@ -100,9 +124,10 @@ See the results table above and [`evals/CHANGELOG.md`](evals/CHANGELOG.md):
 error analysis on v1 found three failure types, fixed in order of frequency.
 
 ### 7. Model choice
-TODO: run `scripts/compare_models.py` with an API key and add the table and
-recommendation. Hypothesis: a small model is good enough for extraction, and
-a larger model only earns its cost where judgment matters.
+**Not run yet.** [`scripts/compare_models.py`](scripts/compare_models.py)
+scores a small and a large Claude model on the same evals, with cost and time
+per supplier (it needs an API key). Hypothesis: a small model is good enough
+for extraction, and a larger model only earns its cost where judgment matters.
 
 ### 8. Guardrails
 Enforced in code, each with a test (`tests/test_agent.py`):
@@ -118,10 +143,21 @@ Enforced in code, each with a test (`tests/test_agent.py`):
 - Tax IDs and account numbers are masked in reports, the web page and emails.
 
 ### 9. Rollout
-TODO: e.g. run beside human reviewers first, compare decisions, and the
-metric thresholds that would allow wider use. What production would still
-need: real document intake (PDF/OCR), supplier portal and ERP integration,
-access controls, audit logging.
+1. **Run it alongside reviewers first.** For a few weeks, the agent reviews
+   every supplier but sends nothing, and its findings are compared with what
+   reviewers decided.
+2. **Agree on the bar for going further.** False-ready rate stays at 0%,
+   reviewers agree with most of the agent's flags, and review time drops
+   against the baseline.
+3. **Assisted mode.** Reviewers work from the agent's findings and drafts, and
+   approve every email.
+4. **Watch how often reviewers edit or discard drafts.** A rising rate is an
+   early warning that the agent is drifting.
+5. **Keep people in charge of the high-risk calls permanently,** including
+   banking mismatches and suspected tampering.
+
+Production would still need: real document intake (PDF and scans), supplier
+portal and ERP integration, access controls, and audit logging.
 
 ### 10. Limits
 - Documents are simulated as extracted text, not real PDFs or scans.
