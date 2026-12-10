@@ -10,3 +10,4 @@ evals/answer_key.json
 # Individual eval runs; the version history is kept in history.json
 evals/results/*.json
 !evals/results/history.json
+.ipynb_checkpoints/
