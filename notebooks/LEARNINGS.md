@@ -3,3 +3,21 @@
 - Adding today's date + explicit rules flagged it as expired/high risk and blocked approval.
 - The "say so instead of guessing" rule produced an Open questions section, so the guardrail worked.
 - In production: calculate expiry in code (as my agent does); use the prompt for judgment and tone.
+
+## 2026-12-11: Multi-turn conversations
+- The API is stateless: "memory" is the message history my code resends each turn.
+- Without the history, the follow-up email was generic. With it, Claude named the exact missing documents and the contact.
+- PM implications: cost and latency grow each turn, the context window has limits, and what to remember is a product and privacy decision.
+
+## 2026-12-11: Structured Data
+- Structured output turned a messy email into usable fields (dates normalized, name conflict flagged).
+- But Claude still picked a legal name from an informal email instead of deferring to the W-9, and mixed status into document names.
+- Valid JSON ≠ correct data. Use fixed value lists and "unverified" states for fields that need a source of truth.
+
+## 2026-12-11: Understanding my eval system
+- Ran my evals (`python evals/run_evals.py --name baseline`). Six metrics: false-ready rate, problems caught, flag precision, status accuracy, extraction accuracy, email quality.
+- False-ready rate is my headline metric: the share of problem suppliers the agent wrongly marked "ready." It's the costly, silent failure (signing with an uninsured supplier or the wrong legal entity), so I keep it at 0% and accept some false alarms by routing uncertain cases to a human.
+- The answer key gives each test supplier a known right answer: expected status, expected findings, and expected extracted fields.
+- Each supplier tests one situation: Cedar Ridge (formatting-only differences → should pass, tests false alarms), Sunrise Foods (LLC vs Inc → escalate), Blue Harbor (insurance expiring in 39 days → action needed).
+- My agent has three outcomes: ready_for_agreement → action_needed → escalated. A graded response, not pass/fail.
+- The evals use a fixed review date (2026-12-07), so expiry checks are reproducible. That's the fix for the "model doesn't know today's date" problem.
