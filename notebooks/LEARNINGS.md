@@ -16,7 +16,7 @@
 
 ## 2026-12-11: Understanding my eval system
 - Ran my evals (`python evals/run_evals.py --name baseline`). Six metrics: false-ready rate, problems caught, flag precision, status accuracy, extraction accuracy, email quality.
-- False-ready rate is my headline metric: the share of problem suppliers the agent wrongly marked "ready." It's the costly, silent failure (signing with an uninsured supplier or the wrong legal entity), so I keep it at 0% and accept some false alarms by routing uncertain cases to a human.
+- False-ready rate is the percentage of problem suppliers that the system incorrectly marks as okay. Lower is better, and my target is 0%. It's the headline metric for my supplier onboarding agent because if the system marks a bad supplier as fine, the company could face legal and financial problems by moving forward with them. To keep it at 0%, I accept some false alarms: uncertain cases go to a human, since a quick review costs far less than a bad supplier.
 - The answer key gives each test supplier a known right answer: expected status, expected findings, and expected extracted fields.
 - Each supplier tests one situation: Cedar Ridge (formatting-only differences → should pass, tests false alarms), Sunrise Foods (LLC vs Inc → escalate), Blue Harbor (insurance expiring in 39 days → action needed).
 - My agent has three outcomes: ready_for_agreement → action_needed → escalated. A graded response, not pass/fail.
