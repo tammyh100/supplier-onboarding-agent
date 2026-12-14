@@ -21,3 +21,20 @@
 - Each supplier tests one situation: Cedar Ridge (formatting-only differences → should pass, tests false alarms), Sunrise Foods (LLC vs Inc → escalate), Blue Harbor (insurance expiring in 39 days → action needed).
 - My agent has three outcomes: ready_for_agreement → action_needed → escalated. A graded response, not pass/fail.
 - The evals use a fixed review date (2026-12-07), so expiry checks are reproducible. That's the fix for the "model doesn't know today's date" problem.
+
+## 2026-12-13: Prompt Evaluation (applied to my agent)
+- Prompt evals test the agent before launch: the tuned set shows it works, and the held-out set shows it generalizes to new formats and contradictions.
+- Drift happens after launch and can't be prevented, only detected. Watch reviewer edit/discard rates and low-confidence rates, then turn new failures into eval cases and rerun old ones to catch regressions.
+  
+## 2026-12-13: A typical eval workflow (applied to my agent)
+- The course's eval workflow uses Claude to score Claude's responses on a made-up eval dataset. That's model-based grading ("LLM-as-a-judge").
+- My repo only uses code-based grading: exact matching against the answer key (statuses, findings, extracted values) and an automatic checklist for emails.
+- Code grading fits anything with a right answer (dates, names, statuses): cheap, fast and consistent. Model grading fits qualities that need judgment (tone, clarity, helpfulness).
+- Gap in my evals: my CHANGELOG notes the email checklist checks facts and format, not tone. A model-based judge could score whether follow-up emails are clear, polite and easy for a supplier to act on.
+- Caveat: an LLM judge can be wrong or inconsistent too, so I'd spot-check its scores against my own judgment before trusting it.
+
+## 2026-12-13: Generating test datasets (applied to my agent)
+- My agent requests specific documents, so input types are fairly controlled. Hand-written test cases based on real experience (Fair Trade onboarding) give the most realistic coverage.
+- Claude can generate test data cheaply and is useful for variation I might not think of: different templates, date/number formats, name variations, wrong or partial documents, boundary dates, adversarial text.
+- Risk of hand-writing: if I write cases while knowing my rules, I'll write ones the agent passes. Held-out cases should be written without looking at the code.
+- Plan for my held-out set: hand-write 6–8 key scenarios and their expected answers (never let Claude write the answer key), use Claude to generate variations, and include a few unexpected cases to test that the agent escalates instead of guessing.
