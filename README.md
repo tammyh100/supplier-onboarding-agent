@@ -139,9 +139,9 @@ Same 16 suppliers and answer key, run on 2026-12-07 with
 | Claude Sonnet 5.5 | 0% | 100% | 100% | 100% | $0.0163 | 6.1s |
 
 **Finding: the test set is too clean to separate the models.** All three
-scored 100%, so quality didn't decide anything; cost and speed did. Sonnet
-cost about 18 times more than Haiku per supplier (roughly $163 vs $9 per
-10,000 suppliers) for no gain in accuracy here.
+scored 100%, so quality didn't separate them. Sonnet cost about 18 times
+more than Haiku per supplier (roughly $163 vs $9 per 10,000 suppliers) for
+no gain in accuracy here.
 
 **Recommendation:** use rules-based extraction as the default for standardized
 documents. On this eval set, rules matched both models on every quality metric,
