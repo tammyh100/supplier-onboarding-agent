@@ -143,14 +143,29 @@ scored 100%, so quality didn't decide anything; cost and speed did. Sonnet
 cost about 18 times more than Haiku per supplier (roughly $163 vs $9 per
 10,000 suppliers) for no gain in accuracy here.
 
-**Recommendation:** on documents like these, use Haiku, and keep the free
-rules as a fallback when no API key is set. Sonnet has to earn its cost on
-harder documents before it's worth using.
+**Recommendation:** use rules-based extraction as the default for standardized
+documents. On this eval set, rules matched both models on every quality metric,
+and they are predictable (the same document always gives the same result) and
+auditable (every value traces to a specific rule). They are also free and fast,
+though at about $9 per 10,000 suppliers and 5 seconds each, Haiku's cost and
+speed wouldn't decide this on their own.
 
-**Next step:** a held-out set of messy documents (unusual layouts, scanned
-text, information in unexpected places), where rules should start failing.
-That's the test that would show whether either model is worth paying for,
-and where a larger model might pull ahead.
+Evaluate Haiku as a fallback when rules return low-confidence values, before
+sending them to a human reviewer. Introduce Sonnet only if it shows enough extra
+accuracy to justify its higher cost.
+
+**Risks to watch:**
+- The rules were tuned on these same 16 suppliers, so they have a home-field
+  advantage here.
+- Rules can be confidently wrong. A new document layout could produce a wrong
+  value with high confidence, which would skip the fallback and could let a bad
+  supplier through. The held-out set needs to test for this.
+- Rules have a maintenance cost: every new document template needs new rules.
+  At scale, a model may be cheaper overall.
+
+**Next step:** a held-out eval set with varied layouts, noisy OCR and ambiguous
+fields. This will show where rules break, whether those failures are caught,
+and when AI extraction adds measurable value.
 
 Costs use Anthropic's list prices as of 2026-12-07 (in
 [`config.py`](src/onboarding_agent/config.py)). Times include about four
