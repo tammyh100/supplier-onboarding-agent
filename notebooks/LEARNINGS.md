@@ -38,3 +38,17 @@
 - Claude can generate test data cheaply and is useful for variation I might not think of: different templates, date/number formats, name variations, wrong or partial documents, boundary dates, adversarial text.
 - Risk of hand-writing: if I write cases while knowing my rules, I'll write ones the agent passes. Held-out cases should be written without looking at the code.
 - Plan for my held-out set: hand-write 6–8 key scenarios and their expected answers (never let Claude write the answer key), use Claude to generate variations, and include a few unexpected cases to test that the agent escalates instead of guessing.
+
+## 2026-12-16: Tool descriptions are prompts (applied to my agent)
+- When Claude needs something it can't do reliably itself (look up data, do exact math),
+  it can request a tool. It only knows about the tool from its schema (name, description,
+  inputs). It never sees the code.
+- Claude doesn't run the tool. It sends a request back to my code, my code runs it,
+  and I send the result back.
+- A vague description breaks the agent quietly: Claude might pass the wrong date
+  (e.g., a W-9 signature date instead of the insurance expiry) or skip the tool and guess.
+- The PM/FDPM owns the description and works with the domain expert (the onboarding
+  reviewer) to capture the real business rules, like insurance valid for 60+ days.
+- A tool description is a prompt, so it gets evaluated like one: run the eval set,
+  check failures, fix the description, re-run for regressions
+- Next: once the tool is wired into the agent (session 7), add a multi-date test case.
