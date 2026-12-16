@@ -52,3 +52,16 @@
 - A tool description is a prompt, so it gets evaluated like one: run the eval set,
   check failures, fix the description, re-run for regressions
 - Next: once the tool is wired into the agent (session 7), add a multi-date test case.
+
+## 2026-12-16: Why agents need a turn limit (applied to my agent)
+- Tool-using agents loop until Claude stops asking for tools. I'd cap it
+  at around 5 turns (my agent normally makes ~4 calls per supplier).
+- Cost: every turn is another API call, and since the API is stateless, each
+  call resends the whole conversation, so cost increases with each turn.
+- Getting stuck: Claude can get stuck in a loop, for example retrying a tool
+  that keeps returning an error, and never reach an answer.
+- Runaway actions: my agent only validates information and drafts emails for
+  a human to approve. If a future version could take actions like sending
+  emails, no limit could mean a supplier gets spammed with endless emails.
+- Warning sign: hitting the cap means something is wrong with the processing,
+  so the agent stops and routes that supplier to a reviewer.
