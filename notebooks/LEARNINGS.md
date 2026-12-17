@@ -65,3 +65,17 @@
   emails, no limit could mean a supplier gets spammed with endless emails.
 - Warning sign: hitting the cap means something is wrong with the processing,
   so the agent stops and routes that supplier to a reviewer.
+
+  ## 2026-12-16: Setting when a human steps in (applied to my agent)
+- My run_certificate_check tool sends unreadable and expired certificates
+  to a human to review. Valid ones need no review.
+- For certificates expiring soon, I as the PM would work with the operator
+  to set thresholds: an early reminder to start the renewal, and a later one
+  closer to expiry for more consequential actions with the supplier.
+- Too early and reviewers get alerts they learn to ignore; too late and a
+  supplier could ship uninsured.
+- The thresholds would live in config.py so the operator can change them
+  without changing code.
+- Tests prove the code applies the thresholds correctly. Whether they're the
+  right numbers shows up in use: how often reviewers dismiss alerts, and
+  whether any certificates expire unnoticed.
