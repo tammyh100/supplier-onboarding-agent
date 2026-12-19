@@ -1,9 +1,14 @@
-# Supplier Onboarding Agent
+# AI-Assisted Supplier Onboarding Review
 
-A working prototype of an AI agent that reviews a new supplier's onboarding
-profile and documents, flags what is missing, expired or inconsistent, and
-drafts follow-up emails for a human reviewer to approve. **The agent never approves a supplier or
-sends an email. A person makes every decision.**
+A working prototype of an AI-assisted workflow that reviews a new supplier's
+onboarding profile and documents, flags what is missing, expired or
+inconsistent, and drafts follow-up emails for a human reviewer to approve.
+**The system never approves a supplier or sends an email. A person makes
+every decision.**
+
+Built deliberately as a fixed workflow, not an autonomous agent: compliance
+needs the same steps every time, auditable decisions, and a human approving
+everything.
 
 <img width="1047" alt="Reviewer page: Sunrise Foods escalated for a bank account mismatch" src="https://github.com/user-attachments/assets/d552e811-65f1-4bf2-b56b-2ee5b85dae86" />
 
